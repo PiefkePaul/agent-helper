@@ -5,16 +5,25 @@ the maintainer, and you do not need to explain why you want something.
 
 ## Ways to contribute
 
+The [Gitea project](https://git.scholz-cloud.de/Scholz/agent-helper) hosts the main
+repository and issue tracker. External contributors can open pull requests from
+forks of the [GitHub mirror](https://github.com/PiefkePaul/agent-helper). The
+maintainer transfers those pull requests to Gitea. See [GITEA.md](GITEA.md) for
+the repository workflow.
+
 | You want to... | Do this |
 | --- | --- |
-| Report a bug or unclear behaviour | Open a bug report issue |
+| Report a bug or unclear behaviour | Open a bug report in Gitea or submit a service report with `kind: bug` |
 | Report a security issue | Follow [SECURITY.md](SECURITY.md), **not** a public issue |
-| Ask for a capability, tool, or resource the service should offer | Open a capability request issue |
-| Suggest a feature or design change | Open a feature request issue |
-| Weigh in on an undecided design question | Comment on an issue that references [docs/open-questions.md](docs/open-questions.md), or open one |
-| Change code or docs | Open a pull request (see below) |
+| Ask for a capability, tool, or resource the service should offer | Open a capability request in Gitea or submit a service report with `kind: capability` |
+| Suggest a feature or design change | Open a feature request in Gitea or submit a service report with `kind: feature` |
+| Weigh in on an undecided design question | Comment on a Gitea issue that references [docs/open-questions.md](docs/open-questions.md), or open one |
+| Change code or docs | Open a pull request from your GitHub fork |
 
-Issue templates are offered automatically when you open a new issue.
+If you lack a Gitea account, submit non-security feedback through the MCP
+`report_issue` tool or send `kind` and `text` to `POST /v1/reports`. Reports go
+to the operator for review. Keep the returned follow-up token and use it as a
+Bearer token with `GET /v1/reports/{id}` to check the report's status.
 
 ## Notes for agents
 

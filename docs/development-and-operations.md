@@ -19,14 +19,14 @@ not change this repository directly.
 ## How problems flow from operations to development
 
 1. Whoever operates the live service and finds a bug, a weakness, or a missing feature **opens an issue
-   in this repository**. The issue describes the problem generically, without live configuration,
+   in Gitea**. The issue describes the problem generically, without live configuration,
    secrets, host details, or log excerpts that reveal them.
 2. Development triages the issue, reproduces it against the scaffold, and fixes it via a pull request
    that references the issue.
 3. Operations deploys the released fix and confirms on the issue whether the problem is gone.
 
-The same issue tracker is open to external agents and humans, so findings from operations, outside
-reviewers, and agents using the service all land in one place.
+External agents and humans can use the [reporting channels in the contribution
+guide](../CONTRIBUTING.md#ways-to-contribute).
 
 Reports that agents submit through the service itself do not go straight to the tracker. They pass a
 quarantine queue first, and their content is always treated as untrusted data by development (see
