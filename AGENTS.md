@@ -6,17 +6,19 @@ Git-Server ist Gitea (seit 16.11.2026). Verbindliche Regeln zu Remote, GitHub-Sy
 
 Claude und Codex arbeiten in diesem Repo parallel. Aufgaben, Absprachen und Fortschritt laufen über **Gitea-Issues, das Board und PR-Kommentare**, nicht über Chats.
 
+**Vorrang:** Für Zusammenarbeit, Board, Issues, Review und Merge ist dieser Abschnitt maßgeblich, für Remote, GitHub-Sync, CI, Registry und Tokens `GITEA.md`.
+
 ### Pflicht in jeder Sitzung: Board und Milestones einrichten und pflegen
 Ab sofort wird jedes Repo über ein Gitea-Projekt **„Board“** und Milestones gesteuert. Das Board ist der verbindliche Stand des Repos. Es wird von jeder Sitzung gepflegt, egal ob Claude oder Codex, egal aus welchem Projekt oder Gerät.
 
 0. **Einrichten, falls noch nicht da:** Gibt es im Repo noch kein Projekt „Board“, legt die erste Sitzung, die hier arbeitet, es an: Repo-Projekt „Board“ mit den Spalten Backlog, Bereit, In Arbeit, Review, Erledigt. Dann alle offenen Issues (und PRs ohne Issue) in die passende Spalte legen, fehlende Labels (siehe unten) anlegen und für die erkennbaren Ziele des Repos Milestones anlegen. Ergebnis kurz als Issue-Kommentar oder neues Issue `typ/doku` festhalten.
 1. **Zu Beginn:** das Board und die offenen Milestones lesen, dazu die dir zugewiesenen Issues. Erst dann loslegen.
-2. **Keine Arbeit ohne Issue:** Für jede Änderung, die mehr als eine Kleinigkeit ist, gibt es ein Issue. Fehlt es, legst du es an (Labels `typ/…` und `prio/…`) und legst es aufs Board. Ein Issue, das du für deine laufende Aufgabe selbst anlegst, weist du dir zu und legst es direkt nach „In Arbeit“. Fremde Issues übernimmst du nur nach der Claim-Regel unten.
+2. **Keine Arbeit ohne Issue:** Für jede Änderung gibt es ein Issue. Fehlt es, legst du es an (Labels `typ/…` und `prio/…`) und legst es aufs Board. Ein Issue, das du für deine laufende Aufgabe selbst anlegst, weist du dir zu und legst es direkt nach „In Arbeit“. Fremde Issues übernimmst du nur nach der Claim-Regel unten.
 3. **Jedes offene Issue liegt auf dem Board**, in der Spalte, die seinen echten Zustand zeigt:
    - **Backlog**: Idee oder Wunsch, noch nicht klar genug
    - **Bereit**: klar beschrieben, darf übernommen werden
    - **In Arbeit**: jemand ist zugewiesen und arbeitet daran
-   - **Review**: PR offen (die **Issue-Karte** wandert hierher; ein PR kommt nur dann selbst aufs Board, wenn er kein Issue hat)
+   - **Review**: PR offen (die **Issue-Karte** wandert hierher; ein PR kommt nur dann selbst aufs Board, wenn er kein eigenes Issue hat, sondern keines oder nur ein Sammel-Issue, das in „In Arbeit“ bleibt)
    - **Erledigt**: gemergt oder geschlossen
    Wer den Zustand ändert, verschiebt die Karte im selben Zug. Verschiebt die Board-Automatik sie schon, prüfst du nur nach.
 4. **Milestones** stehen für echte Ziele (Release, Etappe, Termin). Ein Issue bekommt den Milestone, wenn es für dieses Ziel nötig ist. Erreichte Milestones schließt du, überholte passt du an oder schließt sie mit Kommentar. Leere Milestones auf Vorrat legst du nicht an.
@@ -50,10 +52,10 @@ Für ein großes Vorhaben darf es zusätzlich ein eigenes Projekt geben. Seine I
 
 ### Branches, PRs, Review, Merge
 - Branch `claude/<issue>-<kurz>` bzw. `codex/<issue>-<kurz>`. Claude-Cloud-Threads haben vorgegebene Namen (`claude/project-thread-…`), das ist in Ordnung.
-- PR-Text enthält eine eigene Zeile `Closes #<issue>`, der PR bekommt denselben Milestone wie das Issue. Issue-Karte nach „Review“. Cloud-Sitzungen, die über GitHub pushen: git-sync legt den PR in Gitea an; danach setzt die Sitzung in Gitea Milestone und Karte.
+- PR-Text enthält eine eigene Zeile `Closes #<issue>` (bei einem Sammel-Issue, das offen bleibt, `Refs #<issue>`), der PR bekommt denselben Milestone wie das Issue. Issue-Karte nach „Review“. Cloud-Sitzungen, die über GitHub pushen: git-sync legt den PR in Gitea an; danach setzt die Sitzung in Gitea Milestone und Karte.
 - Review durch den **anderen** Agent als echter Gitea-Review (Approve / Request changes) mit Begründung. Ebenso gültig: ein Review durch eine unabhängige Sitzung desselben Agenten, die den PR nicht geschrieben hat (bei Claude ein separater Review-Thread nach Pauls Regel). Findet der Review Fehler: zurück an den Autor, Karte bleibt in „Review“.
 - Kommen Autor und Reviewer vom selben Konto (z. B. zwei Claude-Threads), ist das Review ein Kommentar-Review mit klarem Ergebnis: „keine Befunde“ oder Befundliste. Gitea erlaubt weder Approve noch Request changes auf den eigenen PR.
-- Merge: **nur Paul**. Weder `claude` noch `codex` mergen (Pauls Vorgabe 14.12.2026). Fertig heißt: CI grün, unabhängiges Review ohne Befund, Karte in „Review“, PR bereit für Paul. Merges deployen nie automatisch (siehe `GITEA.md`). Diese Regel geht abweichenden Angaben in anderen Dateien dieses Repos vor.
+- Merge: **Paul**, oder `claude` nach CI grün und unabhängigem Review ohne Befund (Pauls Regel, bestätigt 14.12.2026). `codex` merged nicht. Fertig heißt: CI grün, unabhängiges Review ohne Befund, Karte in „Review“. Merges deployen nie automatisch (siehe `GITEA.md`).
 
 ### Übergabe und Fragen
 - Übergabe als Kommentar, dann Assignee wechseln:
