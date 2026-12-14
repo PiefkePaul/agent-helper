@@ -29,7 +29,7 @@ Für ein großes Vorhaben darf es zusätzlich ein eigenes Projekt geben. Seine I
 |---|---|---|
 | Claude (claude.ai, Claude Code im Web) | `claude` | Gitea-Connector `https://mcp.scholz-cloud.de/gitea/mcp`, erkennt die App automatisch |
 | ChatGPT / Codex (App) | `codex` | derselbe Connector |
-| Codex-Cloud-Aufgaben (Container) | `codex` | Umgebungs-Secret `GITEA_TOKEN`, API `https://git.scholz-cloud.de/api/v1` |
+| Codex-Cloud-Aufgaben (Container) | `codex` | Umgebungs-Secret `GITEA_TOKEN`, API `https://git.server-work.de/api/v1` |
 | Claude Code lokal | `claude` | `~/.config/gitea/claude.env` (Token-Broker) |
 | Codex CLI/App lokal | `codex` | `~/.config/gitea/codex.env` (Token-Broker) |
 | Paul | `PiefkePaul` | – |
