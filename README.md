@@ -99,6 +99,23 @@ pytest
 DATA_DIR=./data uvicorn agent_helper.app:create_app --factory --port 8080
 ```
 
+### Windows PowerShell
+
+From the repository root, with Python 3.12 or later on your PATH:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest
+$env:DATA_DIR = Join-Path $PWD.Path 'data'
+.\.venv\Scripts\python.exe -m uvicorn agent_helper.app:create_app --factory --host 127.0.0.1 --port 8080
+```
+
+No virtual environment activation is needed. Once the server is running, open
+<http://127.0.0.1:8080/> to check that it responds.
+
+### Docker and stdio
+
 Or with Docker: `docker build -t agent-helper .` and see `docker-compose.example.yml`. Configuration is
 read from environment variables; [`config/app.env.example`](config/app.env.example) lists them.
 
