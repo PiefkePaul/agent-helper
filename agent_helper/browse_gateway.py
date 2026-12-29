@@ -54,6 +54,12 @@ MARKDOWN_JS = r"""
     return st.display !== "none" && st.visibility !== "hidden" && !el.hidden
       && el.getAttribute("aria-hidden") !== "true";
   };
+  const wrap = (text, prefix, suffix) => {
+    const content = text.trim();
+    if (!content) return text;
+    const start = text.indexOf(content);
+    return text.slice(0, start) + prefix + content + suffix + text.slice(start + content.length);
+  };
   const inline = (node) => {
     let s = "";
     for (const c of node.childNodes) {
@@ -61,11 +67,11 @@ MARKDOWN_JS = r"""
       if (c.nodeType !== 1 || skip.has(c.tagName) || !visible(c)) continue;
       const t = c.tagName;
       if (t === "A") {
-        const text = inline(c).trim();
+        const text = inline(c);
         const href = c.href || "";
-        s += href.startsWith("http") && text ? `[${text}](${href})` : text;
-      } else if (t === "STRONG" || t === "B") { const x = inline(c).trim(); s += x ? `**${x}**` : ""; }
-      else if (t === "EM" || t === "I") { const x = inline(c).trim(); s += x ? `*${x}*` : ""; }
+        s += href.startsWith("http") ? wrap(text, "[", `](${href})`) : text;
+      } else if (t === "STRONG" || t === "B") { s += wrap(inline(c), "**", "**"); }
+      else if (t === "EM" || t === "I") { s += wrap(inline(c), "*", "*"); }
       else if (t === "CODE") { s += "`" + c.textContent + "`"; }
       else if (t === "BR") { s += "\n"; }
       else if (t === "IMG") { const alt = (c.getAttribute("alt") || "").trim(); s += alt ? `[image: ${alt}]` : ""; }
